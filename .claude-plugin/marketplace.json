@@ -1,0 +1,11 @@
+{
+  "name": "kushals-studio",
+  "owner": { "name": "the-watercoooler" },
+  "plugins": [
+    {
+      "name": "kushals-studio",
+      "source": "./plugin",
+      "description": "Make Instagram reels from your own videos with Kushal’s Studio: set it up, add footage, describe clips, copy a reel you love, update."
+    }
+  ]
+}

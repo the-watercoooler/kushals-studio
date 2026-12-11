@@ -1,0 +1,28 @@
+{
+ "key": "s-paris",
+ "title": "Night city · cut on every beat",
+ "total": 288,
+ "cuts": [
+  13,
+  31,
+  49,
+  67,
+  85,
+  103,
+  121,
+  139,
+  157,
+  175,
+  193,
+  211,
+  229,
+  247,
+  265,
+  283
+ ],
+ "grade": "natural",
+ "texts": [],
+ "sound": "Paris, Je T’aime",
+ "learn": "A cut on every beat for 9.6 s, so it loops without a seam. Lights, streets, reflections.",
+ "kind": "shared"
+}

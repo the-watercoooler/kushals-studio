@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------------------------------------
+# Everything below is personal and stays on your PC. Only the app itself is shared.
+# (Your footage is never inside this folder anyway: Kushal’s Studio only reads the folders you add.)
+# ---------------------------------------------------------------------------------------------
+
+# your footage folders, clip index and reels
+collections.json
+library.json
+projects/
+exports/
+Carousels/
+
+# your templates (inspiration reels: their songs, words and the original videos)
+templates/
+audio/
+insp/
+
+# previews, thumbnails, text images, renders: rebuilt automatically
+cache/
+
+# personal notes and one-off scripts
+Feedback.md
+pipeline/
+# fonts: only the bundled free ones are shared (any others you add stay local)
+fonts/*
+!fonts/InstrumentSerif-Regular.ttf
+!fonts/InstrumentSerif-Italic.ttf
+!fonts/OFL.txt
+
+# the private Python environment made by the set-up script
+.venv/
+
+# Python / editor noise
+__pycache__/
+*.pyc
+*.part
+*.tmp
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+logs/
+uploads/

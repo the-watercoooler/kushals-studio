@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kushal’s Studio</title>
+<style>
+:root{--bg:#0d0d0f;--s1:#151518;--s2:#1c1c20;--s3:#26262b;--line:#26262b;--ink:#f2f2f4;--mute:#8d8d98;--acc:#a99bff;--acc2:#6f5cff;--ok:#5fd4a3;--warn:#ffb454;--bad:#ff7a7a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--s3)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#120d2b;font-weight:650}
+button.pri:hover{filter:brightness(1.06)}
+button.ghost{background:none;border-color:transparent;color:var(--mute)}
+button:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=number],select,textarea{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+a{color:var(--acc);text-decoration:none}
+.app{display:grid;grid-template-columns:220px 1fr;height:100%}
+nav{background:var(--s1);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.01em;padding:0 10px 20px}
+.brand span{color:var(--acc)}
+nav button{background:none;border:0;text-align:left;border-radius:9px;padding:9px 12px;color:var(--mute);display:flex;gap:10px;align-items:center}
+nav button:hover{background:var(--s2);color:var(--ink)}
+nav button.on{background:var(--s2);color:var(--ink);font-weight:600}
+nav .sp{flex:1}
+nav .foot{font-size:12px;color:var(--mute);padding:0 12px}
+main{overflow-y:auto;padding:36px 44px 60px}
+@media (max-width:760px){                 /* small windows and phones: the menu becomes a scrolling bar on top */
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  nav{flex-direction:row;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line);align-items:center}
+  nav button{white-space:nowrap;padding:7px 10px;flex:none}
+  nav .sp,nav .foot{display:none}
+  main{padding:20px 16px 40px}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .insp,.group,.kv{grid-template-columns:1fr}
+  main{overflow-x:hidden;min-width:0}
+}
+@media (max-width:420px){.tiles,.grid{grid-template-columns:1fr}}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+h2{font-size:15px;font-weight:650;margin:34px 0 12px;color:var(--ink)}
+.sub{color:var(--mute);margin:0 0 24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:128px}
+.tile:hover{background:var(--s2);border-color:#34343b}
+.tile .ic{font-size:22px}
+.tile b{font-size:15px}
+.tile span{color:var(--mute);font-size:13px}
+.tile.main{background:linear-gradient(135deg,#2a2150,#1a1730);border-color:#3b3170}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.reel{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.reel .pv{aspect-ratio:9/16;border-radius:12px;background:var(--s2) center/cover;border:1px solid var(--line)}
+.reel:hover .pv{border-color:var(--acc)}
+.reel b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reel span{font-size:12px;color:var(--mute)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--mute)}
+.small{font-size:12px}
+.drop{border:1.5px dashed #3a3a42;border-radius:18px;padding:34px;text-align:center;background:var(--s1);display:flex;flex-direction:column;gap:8px;align-items:center}
+.drop.over{border-color:var(--acc);background:#1b1830}
+.drop b{font-size:16px}
+.insp{display:grid;grid-template-columns:120px 1fr;gap:16px}
+.insp video{width:120px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:13px}
+.kv .k{color:var(--mute)}
+.chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--s3);color:var(--ink)}
+.chip.acc{background:#2a2150;color:var(--acc)}
+.beat{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}
+.beat i{background:var(--acc2);opacity:.75;display:block}
+.beat i:first-child{background:var(--acc);opacity:1}
+.tpl{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tpl p{margin:0;color:var(--mute);font-size:13px}
+.groups{display:flex;flex-direction:column;gap:12px}
+.group{display:grid;grid-template-columns:1fr 260px;gap:14px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px}
+.group img{width:100%;border-radius:8px;display:block;cursor:zoom-in}
+.group .meta{display:flex;flex-direction:column;gap:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid #3a3a42;padding:10px 16px;border-radius:12px;z-index:50;max-width:80vw}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--mute);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{color:var(--mute);padding:26px;text-align:center;background:var(--s1);border-radius:14px;border:1px dashed var(--line)}
+.err{color:var(--bad)}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:60;cursor:zoom-out}
+#big img{max-width:94vw;max-height:94vh}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav>
+    <div class="brand">Kushal’s <span>Studio</span></div>
+    <button data-v="home">⌂ Home</button>
+    <button data-v="reels">▶ Reels</button>
+    <button data-v="insp">✦ Inspirations</button>
+    <button data-v="tpl">▦ Templates</button>
+    <button data-v="talk">🎙 Talking clip</button>
+    <button data-v="footage">▤ Footage &amp; sorting</button>
+    <button onclick="location.href='/carousel'">◫ Carousels</button>
+    <div class="sp"></div>
+    <div class="foot">Everything stays on this computer.<br>Claude: Opus · medium</div>
+  </nav>
+  <main id="main"></main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const pad = (n, k) => String(n).padStart(k, '0');
+async function api(url, body) {
+  const r = await fetch(url, body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+}
+let toastT = 0;
+function toast(h, ms = 3200) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.innerHTML = h; t.hidden = false; clearTimeout(toastT); if (ms) toastT = setTimeout(() => t.hidden = true, ms); }
+const D = {lib: [], byId: {}, cols: [], projects: [], templates: {}, view: 'home', sort: null, insBusy: {}};
+const isPhoto = c => c && c.kind === 'photo';
+function thumb(c) { if (!c) return ''; return isPhoto(c) ? `/pthumb/${c.id}.jpg` : `/thumbs/${pad(c.id, 4)}_${pad(Math.floor((c.n || 1) / 2), 2)}.jpg`; }
+const ago = ms => { if (!ms) return ''; const m = (Date.now() - ms) / 60000; return m < 60 ? `${Math.max(1, Math.round(m))} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+const secs = t => (t.total / (t.fps || 30)).toFixed(1) + ' s';
+function beat(t) { const b = [0, ...t.cuts, t.total]; return `<div class="beat">${b.slice(0, -1).map((f, i) => `<i style="flex:${b[i + 1] - f}"></i>`).join('')}</div>`; }
+const mine = t => !t.learned && t.key !== 'blank';
+
+async function load() {
+  const d = await api('/api/init');
+  D.lib = d.library; D.byId = {}; D.lib.forEach(c => D.byId[c.id] = c); D.cols = d.collections; D.projects = d.projects; D.templates = d.templates;
+}
+function go(v) { D.view = v; document.querySelectorAll('nav [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); history.replaceState(null, '', v === 'home' ? '/' : '/?v=' + v); render(); }
+document.querySelectorAll('nav [data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+
+function reelCards(list) {
+  if (!list.length) return `<div class="empty">No reels yet. Press <b>New reel</b> to make your first one.</div>`;
+  return `<div class="grid">${list.map(p => { const c = D.byId[(p.slots[0] || {}).clip], t = D.templates[p.template];
+    return `<button class="reel" onclick="location.href='/edit?reel=${encodeURIComponent(p.id)}'"><div class="pv" style="background-image:url('${thumb(c)}')"></div>
+      <b>${esc(p.name)}</b><span>${esc(t ? t.title.split(' · ')[0] : p.template)} · ${ago(p.updated)}</span></button>`; }).join('')}</div>`;
+}
+const recent = () => [...D.projects].sort((a, b) => (b.updated || 0) - (a.updated || 0));
+
+function render() {
+  const m = $('#main'); let h = '';
+  if (D.view === 'home') {
+    h = `<h1>What are we making today?</h1><p class="sub">Reels from your own clips, cut like the ones you love.</p>
+      <div class="tiles">
+        <button class="tile main" onclick="location.href='/edit?new=1'"><span class="ic">＋</span><b>New reel</b><span>Your footage, a reel to copy, then Claude or a quick draft picks the clips.</span></button>
+        <button class="tile" onclick="go('insp')"><span class="ic">✦</span><b>Copy a reel I saw</b><span>Drop in a reel you saved. Claude reads its hook, words and cuts.</span></button>
+        <button class="tile" onclick="go('talk')"><span class="ic">🎙</span><b>Talking clip → reel</b><span>Cuts the pauses, writes word-by-word captions, sets the sound level.</span></button>
+        <button class="tile" onclick="go('footage')"><span class="ic">▤</span><b>Sort my footage</b><span>Tidy a messy folder into named groups, with undo.</span></button>
+        <button class="tile" onclick="location.href='/carousel'"><span class="ic">◫</span><b>New carousel</b><span>Photo and video slides with words, in Carousel Studio.</span></button>
+      </div>
+      <h2>Recent reels</h2>${reelCards(recent().slice(0, 12))}`;
+  } else if (D.view === 'reels') {
+    h = `<div class="row" style="justify-content:space-between"><h1>Reels</h1><button class="pri" onclick="location.href='/edit?new=1'">＋ New reel</button></div>
+      <p class="sub">${D.projects.length} reels. Click one to edit it.</p>${reelCards(recent())}`;
+  } else if (D.view === 'insp') {
+    const ins = Object.values(D.templates).filter(mine);
+    h = `<h1>Inspirations</h1><p class="sub">Reels you liked. Drop one in and Claude breaks it down: the hook, the words on screen, why people stay. Then make yours with the same song, cuts and timing.</p>
+      <label class="drop" id="drop"><b>Drop a reel here</b><span class="muted">or click to choose a video (MP4 or MOV)</span>
+        <input type="file" id="file" accept="video/*" hidden></label>
+      <p class="small muted" style="margin-top:8px">To save a reel: on a phone, Share → Download if Instagram offers it, or record the screen, then send it to this computer. On a computer: Win+Alt+R on Windows, Cmd+Shift+5 on a Mac.</p>
+      <div id="upl"></div>
+      <h2>Your inspirations</h2>
+      ${ins.length ? `<div style="display:flex;flex-direction:column;gap:12px">${ins.map(inspCard).join('')}</div>` : '<div class="empty">None yet.</div>'}`;
+  } else if (D.view === 'tpl') {
+    const all = Object.values(D.templates), card = t => `<div class="tpl"><b>${esc(t.title)}</b>${beat(t)}<span class="small muted">${secs(t)} · ${t.cuts.length + 1} shots${t.texts.length ? ' · ' + t.texts.length + ' texts' : ''}</span>
+        <p>${esc(t.learn || 'A clean start: 15 s, a cut every 1.5 s.')}</p>${songRow(t)}<div><button class="pri" onclick="location.href='/edit?new=1&tpl=${t.key}'">Use this</button></div></div>`;
+    h = `<h1>Templates</h1><p class="sub">Cuts, words, colour and song copied from reels that work. Songs stay on your computer: if one is missing, add the reel you saved and Kushal’s Studio takes the song from it.</p>
+      <h2>From real reels</h2><div class="tiles">${all.filter(t => t.shared).map(card).join('')}</div>
+      <h2>Formats that keep people watching</h2>
+      <div class="tiles">${all.filter(t => !t.shared && (t.learned || t.key === 'blank')).map(t => `<div class="tpl"><b>${esc(t.title)}</b>${beat(t)}<span class="small muted">${secs(t)} · ${t.cuts.length + 1} shots</span>
+        <p>${esc(t.learn || 'A clean start: 15 s, a cut every 1.5 s.')}</p>${t.sound ? `<span class="small muted">♪ Sound: ${esc(t.sound)} (add it in Instagram)</span>` : ''}<div><button class="pri" onclick="location.href='/edit?new=1&tpl=${t.key}'">Use this</button></div></div>`).join('')}</div>`;
+  } else if (D.view === 'footage') h = footageHtml();
+  else if (D.view === 'talk') h = talkHtml();
+  m.innerHTML = h; wire();
+}
+
+// ---------- a template's song: kept on this computer only (audio/ is never shared)
+function songRow(t) {
+  if (!t.shared) return '';
+  const busy = D.songBusy && D.songBusy[t.key];
+  if (busy) return `<span class="small muted"><span class="spin"></span>${esc(busy)}</span>`;
+  return t.song
+    ? `<div class="row small"><span>♪ <b>${esc(t.sound || 'Song')}</b> is in this template</span>
+         <button onclick="playSong('${t.key}', this)">▶ Play</button><button onclick="pickSong('${t.key}')" title="Use a different song">Change</button></div>`
+    : `<div class="row small"><span class="muted">♪ No song yet${t.sound ? ': ' + esc(t.sound) : ''}</span>
+         <button onclick="pickSong('${t.key}')" title="Pick the reel you saved, or any song file. It stays on this computer.">＋ Add the song</button></div>`;
+}
+let songAudio = null;
+function playSong(key, btn) {
+  if (songAudio && songAudio.dataset.k === key && !songAudio.paused) { songAudio.pause(); btn.textContent = '▶ Play'; return; }
+  if (songAudio) songAudio.pause();
+  document.querySelectorAll('button').forEach(b => { if (b.textContent === '❚❚ Stop') b.textContent = '▶ Play'; });
+  songAudio = new Audio('/audio/' + key + '.m4a?t=' + Date.now()); songAudio.dataset.k = key; songAudio.play(); btn.textContent = '❚❚ Stop';
+  songAudio.onended = () => btn.textContent = '▶ Play';
+}
+function pickSong(key) {
+  const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'audio/*,video/*';
+  fi.onchange = async () => {
+    const f = fi.files[0]; if (!f) return;
+    D.songBusy = D.songBusy || {}; D.songBusy[key] = 'Adding the song…'; render();
+    try {
+      const r = await fetch('/api/upload?name=' + encodeURIComponent(f.name), {method: 'POST', body: f}); const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error);
+      const res = await api('/api/tpl/song', {key, path: j.path, start: 0});
+      D.templates[key] = res.template; toast('Song added. It stays on this computer.');
+    } catch (e) { toast('<span class="err">' + esc(e.message) + '</span>', 6000); }
+    delete D.songBusy[key]; render();
+  };
+  fi.click();
+}
+
+function inspCard(t) {
+  const A = t.analysis, busy = D.insBusy[t.key];
+  return `<div class="card insp"><video src="${t.insp}#t=0.5" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="row" style="justify-content:space-between"><b style="font-size:15px">${esc(t.title)}</b>
+        <span class="small muted">${secs(t)} · ${t.cuts.length + 1} shots · ${t.song ? '♪ sound' : 'silent'}</span></div>
+      ${beat(t)}
+      ${A ? `<div class="kv"><span class="k">Hook</span><span><b>${esc(A.hook)}</b> ${A.hook_type ? `<span class="chip acc">${esc(A.hook_type)}</span>` : ''}</span>
+          <span class="k">Why it works</span><span>${esc(A.why)}</span><span class="k">Make one like it</span><span>${esc(A.how)}</span>
+          ${A.texts && A.texts.length ? `<span class="k">Words on screen</span><span>${A.texts.map(x => `<span class="chip">${esc(x.text)}</span>`).join(' ')}</span>` : ''}
+          ${A.spoken && A.spoken.length ? `<span class="k">Spoken</span><span class="muted">${esc(A.spoken.map(w => w.w).join(' ').slice(0, 300))}</span>` : ''}</div>`
+        : busy ? `<span class="muted"><span class="spin"></span>${esc(busy)}</span>` : `<span class="muted small">Not read yet.</span>`}
+      <div class="row"><button class="pri" onclick="location.href='/edit?new=1&tpl=${t.key}'">Make a reel like this</button>
+        ${!busy ? `<button onclick="analyse('${t.key}')">${A ? '↻ Read again' : '✦ Read it with Claude'}</button>` : ''}
+        <button class="ghost" onclick="delInsp('${t.key}')">Remove</button></div></div></div>`;
+}
+async function analyse(key) {
+  D.insBusy[key] = 'Claude is reading the hook, the words on screen and the cuts… about a minute'; render();
+  try { const r = await api('/api/insp/analyse', {key}); D.templates[key] = r.template; toast('Read. The words on screen are now editable texts in this template.'); }
+  catch (e) { toast('<span class="err">' + esc(e.message) + '</span>', 8000); }
+  delete D.insBusy[key]; render();
+}
+async function delInsp(key) {
+  if (!confirm('Remove this inspiration? Reels made from it are kept.')) return;
+  try { await api('/api/insp/delete', {key}); delete D.templates[key]; render(); } catch (e) { toast(esc(e.message)); }
+}
+async function upload(f) {
+  if (!f) return;
+  $('#upl').innerHTML = `<div class="card" style="margin-top:12px"><span><span class="spin"></span>Reading <b>${esc(f.name)}</b>: its sound, cuts and timing…</span></div>`;
+  try {
+    const r = await fetch('/api/insp/upload?name=' + encodeURIComponent(f.name), {method: 'POST', body: f});
+    const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+    D.templates[j.key] = j.template; render(); analyse(j.key);
+  } catch (e) { $('#upl').innerHTML = `<div class="card err" style="margin-top:12px">${esc(e.message)}</div>`; }
+}
+
+// ---------- footage and sorting
+function footageHtml() {
+  const S = D.sort;
+  let h = `<div class="row" style="justify-content:space-between"><h1>Footage &amp; sorting</h1></div>
+    <p class="sub">The folders Kushal’s Studio reads. Nothing is uploaded. Sorting only moves files into sub-folders, and can be undone.</p>`;
+  h += `<div class="tiles">${D.cols.map(c => `<div class="tpl"><b>📁 ${esc(c.name)}</b><span class="small muted" style="word-break:break-all">${esc(c.root)}</span>
+      <span class="small">${c.count.toLocaleString()} clips and photos</span>
+      <div class="row"><button onclick="startSort('${esc(c.key)}')">Sort this folder</button><button class="ghost" onclick="location.href='/edit?new=1&col=${esc(c.key)}'">New reel</button></div></div>`).join('')}
+    <div class="tpl"><b>＋ Add a folder</b><div class="row"><input type="text" id="fPath" placeholder="Full path of the folder" style="flex:1"><button onclick="pick('#fPath')">Choose…</button></div>
+      <input type="text" id="fName" placeholder="A short name (optional)"><div><button class="pri" onclick="addFolder()">Add</button></div><span id="fMsg" class="small muted"></span></div></div>`;
+  if (S) {
+    h += `<h2>Sorting ${esc(S.name)}</h2>`;
+    if (S.busy) h += `<div class="card"><span><span class="spin"></span>${esc(S.busy)}</span></div>`;
+    else if (S.err) h += `<div class="card err">${esc(S.err)}</div>`;
+    if (!S.plan && !S.busy) h += `<div class="card"><div class="row"><span>Start a new group after</span><input type="number" id="sGap" value="${S.gap || 45}" min="5" max="600" style="width:80px"><span>minutes without filming</span></div>
+        <label class="row"><input type="checkbox" id="sOr" ${S.orientation ? 'checked' : ''}> Also split each group into Portrait and Landscape</label>
+        <div class="row"><button class="pri" onclick="planSort()">Group my files</button><button class="ghost" onclick="undoSort()">Undo an earlier sort</button></div></div>`;
+    if (S.plan && !S.busy) {
+      h += `<p class="muted">${S.plan.groups.reduce((n, g) => n + g.files.length, 0)} files in ${S.plan.groups.length} groups. Name each group, or let Claude name them from what it sees. Then sort.</p>
+        <div class="row" style="margin-bottom:12px"><button onclick="nameSort()">✦ Name them with Claude</button><button class="pri" onclick="applySort()">Sort into these folders</button><button class="ghost" onclick="D.sort.plan=null;render()">Start over</button></div>
+        <div class="groups">${S.plan.groups.map((g, i) => `<div class="group"><img src="/api/sheet?p=${encodeURIComponent(g.sheet)}" alt="" onclick="big(this.src)">
+          <div class="meta"><input type="text" data-g="${i}" value="${esc(S.names[i] ?? g.folder)}"><span class="small muted">${g.files.length} files · ${esc(g.from)} → ${esc(g.to.slice(-5))}</span></div></div>`).join('')}</div>`;
+    }
+  }
+  return h;
+}
+function big(src) { const d = document.createElement('div'); d.id = 'big'; d.innerHTML = `<img src="${src}">`; d.onclick = () => d.remove(); document.body.appendChild(d); }
+async function pick(sel) { try { const r = await api('/api/pick', {kind: 'folder'}); if (r.path) $(sel).value = r.path; } catch (e) { toast(esc(e.message)); } }
+async function addFolder() {
+  const path = $('#fPath').value.trim(); if (!path) return;
+  try {
+    await api('/api/collections/add', {path, name: $('#fName').value.trim()});
+    for (;;) { await new Promise(r => setTimeout(r, 1200)); const st = await api('/api/collections/status');
+      if (st.state === 'running') { $('#fMsg').innerHTML = `<span class="spin"></span>Reading clips: ${st.done} of ${st.total || '…'}`; continue; }
+      if (st.state === 'error') throw new Error(st.msg); break; }
+    await load(); render(); toast('Folder added.');
+  } catch (e) { $('#fMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+function startSort(key) { const c = D.cols.find(x => x.key === key); D.sort = {key, name: c.name, root: c.root, names: [], gap: 45}; render(); }
+async function planSort() {
+  const S = D.sort; S.gap = +$('#sGap').value || 45; S.orientation = $('#sOr').checked; S.err = ''; S.busy = 'Reading every file: when it was filmed, its shape and length, and making a contact sheet per group…'; render();
+  try { const r = await api('/api/sort/plan', {key: S.key, gap: S.gap, orientation: S.orientation}); S.plan = r.plan; S.names = r.plan.groups.map(g => g.folder); }
+  catch (e) { S.err = e.message; }
+  S.busy = ''; render();
+}
+function readNames() { document.querySelectorAll('[data-g]').forEach(el => D.sort.names[+el.dataset.g] = el.value); }
+async function nameSort() {
+  const S = D.sort; readNames(); S.busy = 'Claude is looking at every group and naming it… about a minute'; render();
+  try { const r = await api('/api/sort/names', {plan: S.plan._path}); r.names.forEach((n, i) => { if (n) S.names[i] = (i + 1) + ' ' + n; }); }
+  catch (e) { S.err = e.message; }
+  S.busy = ''; render();
+}
+async function applySort() {
+  const S = D.sort; readNames();
+  if (!confirm(`Move the files into ${S.plan.groups.length} folders inside "${S.name}"? Nothing is deleted, and Undo puts everything back.`)) return;
+  S.busy = 'Moving files…'; render();
+  try { const r = await api('/api/sort/apply', {plan: S.plan._path, names: S.names}); toast('Sorted. ' + esc(r.msg), 6000); D.sort = null; await load(); }
+  catch (e) { S.err = e.message; S.busy = ''; }
+  render();
+}
+async function undoSort() {
+  const S = D.sort; if (!confirm(`Put every file in "${S.name}" back where it was before it was sorted?`)) return;
+  S.busy = 'Moving files back…'; render();
+  try { const r = await api('/api/sort/undo', {root: S.root}); toast(esc(r.msg), 6000); await load(); } catch (e) { S.err = e.message; }
+  S.busy = ''; render();
+}
+
+// ---------- talking clip → reel
+const TK = {path: '', name: '', cut: true, captions: true, clean: false, words: 3, cx: 0.5, st: null};
+function talkHtml() {
+  const st = TK.st, run = st && st.state === 'running';
+  let h = `<h1>Talking clip → reel</h1><p class="sub">You talking to the camera, a podcast or a tutorial. Kushal’s Studio cuts the pauses, writes captions from your words and makes a 9:16 reel at Instagram’s sound level.</p>`;
+  h += `<label class="drop" id="tdrop"><b>${TK.name ? '🎬 ' + esc(TK.name) : 'Drop a video here'}</b><span class="muted">${TK.name ? 'Drop another to change it' : 'or click to choose one'}</span><input type="file" id="tfile" accept="video/*" hidden></label>
+    <div class="card" style="margin-top:14px">
+      <label class="row"><input type="checkbox" id="tCut" ${TK.cut ? 'checked' : ''}> <b>Cut the silences</b> <span class="muted small">pauses and dead air, keeping a little breath around each line</span></label>
+      <label class="row"><input type="checkbox" id="tCap" ${TK.captions ? 'checked' : ''}> <b>Word-by-word captions</b>
+        <select id="tWords"><option value="2" ${TK.words === 2 ? 'selected' : ''}>2 words a card</option><option value="3" ${TK.words === 3 ? 'selected' : ''}>3 words a card</option></select>
+        <span class="muted small">key word in colour, clear of the face and Instagram's buttons</span></label>
+      <label class="row"><input type="checkbox" id="tClean" ${TK.clean ? 'checked' : ''}> <b>Clean the voice</b> <span class="muted small">removes background music and noise (slow: a few minutes)</span></label>
+      <div class="row"><span>Crop position</span><input type="range" id="tCx" min="0" max="1" step="0.01" value="${TK.cx}" style="width:200px"><span class="muted small">for landscape videos: move the 9:16 frame left or right</span></div>
+      <div class="row"><button class="pri" id="tGo" ${!TK.path || run ? 'disabled' : ''}>Make the reel</button></div>
+    </div>`;
+  if (st && st.state !== 'idle') {
+    if (run) h += `<div class="card" style="margin-top:14px"><span><span class="spin"></span>${st.of ? `Step ${st.n} of ${st.of}: ` : ''}${esc(st.step)}</span>${st.msg ? `<span class="small muted">${esc(st.msg)}</span>` : ''}</div>`;
+    else if (st.state === 'error') h += `<div class="card err" style="margin-top:14px">${esc(st.msg)}</div>`;
+    else if (st.state === 'done') h += `<div class="card" style="margin-top:14px"><b>Your reel is ready</b><video src="/api/talk/video?t=${Date.now()}" controls style="width:270px;aspect-ratio:9/16;border-radius:12px;background:#000"></video>
+        <span class="small muted" style="word-break:break-all">${esc(st.out)}</span><div class="row"><button onclick="api('/api/talk/open',{})">Show in folder</button></div>
+        <span class="small muted">Captions are also saved next to it as .srt (to upload) and .ass.</span></div>`;
+  }
+  return h;
+}
+async function talkPoll() {
+  for (;;) { TK.st = await api('/api/talk/status').catch(() => TK.st); if (D.view === 'talk') render(); if (!TK.st || TK.st.state !== 'running') break; await new Promise(r => setTimeout(r, 1500)); }
+}
+async function talkFile(f) {
+  if (!f) return; TK.name = f.name + ' (uploading…)'; render();
+  try { const r = await fetch('/api/upload?name=' + encodeURIComponent(f.name), {method: 'POST', body: f}); const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error);
+    TK.path = j.path; TK.name = f.name; } catch (e) { TK.name = ''; toast('<span class="err">' + esc(e.message) + '</span>'); }
+  render();
+}
+function wireTalk() {
+  const dz = $('#tdrop'); if (!dz) return;
+  const fi = $('#tfile'); fi.onchange = () => talkFile(fi.files[0]);
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); }; dz.ondragleave = () => dz.classList.remove('over');
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove('over'); talkFile(e.dataTransfer.files[0]); };
+  $('#tCut').onchange = e => TK.cut = e.target.checked; $('#tCap').onchange = e => TK.captions = e.target.checked;
+  $('#tClean').onchange = e => TK.clean = e.target.checked; $('#tWords').onchange = e => TK.words = +e.target.value; $('#tCx').oninput = e => TK.cx = +e.target.value;
+  $('#tGo').onclick = async () => {
+    try { await api('/api/talk/start', {path: TK.path, cut: TK.cut, captions: TK.captions, clean: TK.clean, words: TK.words, cx: TK.cx}); talkPoll(); }
+    catch (e) { toast('<span class="err">' + esc(e.message) + '</span>', 6000); }
+  };
+}
+
+function wire() {
+  wireTalk();
+  const dz = $('#drop'), fi = $('#file');
+  if (dz) {
+    fi.onchange = () => upload(fi.files[0]);
+    dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); };
+    dz.ondragleave = () => dz.classList.remove('over');
+    dz.ondrop = e => { e.preventDefault(); dz.classList.remove('over'); upload(e.dataTransfer.files[0]); };
+  }
+}
+(async () => {
+  try { await load(); } catch (e) { $('#main').innerHTML = `<div class="empty err">Could not load: ${esc(e.message)}</div>`; return; }
+  go(new URLSearchParams(location.search).get('v') || 'home');
+  api('/api/talk/status').then(st => { TK.st = st; if (st.state === 'running') talkPoll(); }).catch(() => {});
+})();
+</script>
+</body>
+</html>
